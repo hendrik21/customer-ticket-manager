@@ -84,6 +84,24 @@ cp .env.example .env
 uvicorn app.main:app --reload
 ```
 
+### Desarrollo local del Frontend
+
+1. Instalar dependencias:
+```bash
+cd frontend
+npm install
+```
+
+2. Configurar variables de entorno:
+```bash
+cp .env.example .env
+```
+
+3. Ejecutar el servidor de desarrollo:
+```bash
+npm run dev
+```
+
 ## Pruebas Automatizadas
 
 El proyecto incluye pruebas unitarias y de integración usando pytest.
