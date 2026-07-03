@@ -26,7 +26,8 @@ backend/
 ## Tecnologías
 
 - **Backend:** Python 3.11, FastAPI
-- **Base de datos:** PostgreSQL 15
+- **Base de datos relacional:** PostgreSQL 15
+- **Base de datos NoSQL:** MongoDB 7 (auditoría)
 - **ORM:** SQLAlchemy 2.0
 - **Migraciones:** Alembic
 - **Contenedores:** Docker, Docker Compose
@@ -120,6 +121,15 @@ pytest tests/integration/
 | POST | `/api/v1/tickets/` | Crear nuevo ticket |
 | PATCH | `/api/v1/tickets/{id}/status` | Actualizar estado del ticket |
 
+### Auditoría (MongoDB)
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/v1/audit/` | Listar todos los logs de auditoría |
+| GET | `/api/v1/audit/ticket/{ticket_id}` | Logs por ticket |
+| GET | `/api/v1/audit/user/{user}` | Logs por usuario |
+| GET | `/api/v1/audit/action/{action}` | Logs por acción |
+
 ## Estados de Tickets
 
 - `pendiente` - Ticket recién creado
@@ -142,3 +152,11 @@ pytest tests/integration/
 - Descripción
 - Estado
 - Fecha de creación
+
+### Auditoría (MongoDB)
+- ID
+- Usuario
+- Acción realizada
+- ID del ticket
+- Detalles
+- Fecha y hora del evento
