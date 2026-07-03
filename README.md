@@ -68,6 +68,36 @@ cp .env.example .env
 uvicorn app.main:app --reload
 ```
 
+## Pruebas Automatizadas
+
+El proyecto incluye pruebas unitarias y de integración usando pytest.
+
+### Ejecutar todas las pruebas
+
+```bash
+cd backend
+pytest
+```
+
+### Ejecutar pruebas unitarias
+
+```bash
+cd backend
+pytest tests/unit/
+```
+
+### Ejecutar pruebas de integración
+
+```bash
+cd backend
+pytest tests/integration/
+```
+
+### Cobertura de pruebas
+
+- **Pruebas unitarias:** Servicios de Customer y Ticket
+- **Pruebas de integración:** Endpoints de la API REST
+
 ## API Endpoints
 
 ### Clientes
