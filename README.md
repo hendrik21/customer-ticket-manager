@@ -96,8 +96,8 @@ pytest tests/integration/
 
 ### Cobertura de pruebas
 
-- **Pruebas unitarias:** Servicios de Customer y Ticket
-- **Pruebas de integración:** Endpoints de la API REST
+- **Pruebas unitarias:** Servicios de Customer, Ticket y Audit
+- **Pruebas de integración:** Endpoints de la API REST (Customer, Ticket, Audit)
 
 ## API Endpoints
 
