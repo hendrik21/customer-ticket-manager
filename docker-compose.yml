@@ -54,6 +54,17 @@ services:
       - ./backend:/app
     restart: unless-stopped
 
+  frontend:
+    build: ./frontend
+    container_name: soporte_frontend
+    ports:
+      - "3000:80"
+    environment:
+      VITE_API_URL: http://localhost:8000/api/v1
+    depends_on:
+      - backend
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   mongo_data:

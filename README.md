@@ -21,11 +21,25 @@ backend/
 │       └── interfaces/  # Interfaces de servicios (SRP)
 ├── tests/               # Pruebas automatizadas
 └── alembic/             # Migraciones de base de datos
+
+frontend/
+├── src/
+│   ├── components/      # Componentes React reutilizables
+│   │   ├── common/      # Componentes comunes (Button, Input, etc.)
+│   │   ├── customers/   # Componentes de clientes
+│   │   └── tickets/     # Componentes de tickets
+│   ├── pages/           # Páginas de la aplicación
+│   ├── services/        # Servicios de API (Axios)
+│   ├── hooks/           # Hooks personalizados
+│   ├── types/           # Tipos TypeScript
+│   └── styles/          # Estilos CSS
+└── public/              # Archivos estáticos
 ```
 
 ## Tecnologías
 
 - **Backend:** Python 3.11, FastAPI
+- **Frontend:** React 18, TypeScript, Vite
 - **Base de datos relacional:** PostgreSQL 15
 - **Base de datos NoSQL:** MongoDB 7 (auditoría)
 - **ORM:** SQLAlchemy 2.0
@@ -40,8 +54,9 @@ backend/
 docker compose up
 ```
 
-La API estará disponible en: http://localhost:8000
-Documentación Swagger: http://localhost:8000/docs
+- **Frontend:** http://localhost:3000
+- **Backend API:** http://localhost:8000
+- **Documentación Swagger:** http://localhost:8000/docs
 
 ### Desarrollo local
 
