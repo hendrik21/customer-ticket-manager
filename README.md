@@ -1,0 +1,114 @@
+# Prueba Técnica - Desarrollador de Finanzas
+
+Aplicación web para la gestión de clientes y tickets de soporte.
+
+## Arquitectura
+
+El proyecto sigue los principios SOLID y una arquitectura en capas:
+
+```
+backend/
+├── app/
+│   ├── config/          # Configuración de la aplicación
+│   ├── controllers/     # Controladores HTTP (rutas)
+│   ├── core/            # Dependencias y excepciones
+│   ├── database/        # Configuración de base de datos
+│   ├── models/          # Modelos de dominio (SQLAlchemy)
+│   ├── repositories/    # Capa de acceso a datos
+│   │   └── interfaces/  # Interfaces de repositorios (DIP)
+│   ├── schemas/         # Schemas Pydantic
+│   └── services/        # Lógica de negocio
+│       └── interfaces/  # Interfaces de servicios (SRP)
+├── tests/               # Pruebas automatizadas
+└── alembic/             # Migraciones de base de datos
+```
+
+## Tecnologías
+
+- **Backend:** Python 3.11, FastAPI
+- **Base de datos:** PostgreSQL 15
+- **ORM:** SQLAlchemy 2.0
+- **Migraciones:** Alembic
+- **Contenedores:** Docker, Docker Compose
+
+## Ejecución
+
+### Con Docker (recomendado)
+
+```bash
+docker compose up
+```
+
+La API estará disponible en: http://localhost:8000
+Documentación Swagger: http://localhost:8000/docs
+
+### Desarrollo local
+
+1. Crear un entorno virtual:
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# o
+venv\Scripts\activate  # Windows
+```
+
+2. Instalar dependencias:
+```bash
+pip install -r requirements.txt
+```
+
+3. Configurar variables de entorno:
+```bash
+cp .env.example .env
+```
+
+4. Ejecutar la aplicación:
+```bash
+uvicorn app.main:app --reload
+```
+
+## API Endpoints
+
+### Clientes
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/v1/customers/` | Listar todos los clientes |
+| GET | `/api/v1/customers/{id}` | Obtener cliente por ID |
+| POST | `/api/v1/customers/` | Crear nuevo cliente |
+| PUT | `/api/v1/customers/{id}` | Actualizar cliente |
+| DELETE | `/api/v1/customers/{id}` | Eliminar cliente |
+
+### Tickets
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/v1/tickets/` | Listar todos los tickets |
+| GET | `/api/v1/tickets/{id}` | Obtener ticket por ID |
+| GET | `/api/v1/tickets/customer/{customer_id}` | Tickets por cliente |
+| POST | `/api/v1/tickets/` | Crear nuevo ticket |
+| PATCH | `/api/v1/tickets/{id}/status` | Actualizar estado del ticket |
+
+## Estados de Tickets
+
+- `pendiente` - Ticket recién creado
+- `en_progreso` - Ticket en proceso de resolución
+- `finalizado` - Ticket resuelto
+
+## Estructura de Datos
+
+### Cliente
+- ID
+- Nombre
+- Correo electrónico
+- Empresa
+- Fecha de creación
+
+### Ticket
+- ID
+- Cliente asociado
+- Título
+- Descripción
+- Estado
+- Fecha de creación
