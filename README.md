@@ -160,3 +160,13 @@ pytest tests/integration/
 - ID del ticket
 - Detalles
 - Fecha y hora del evento
+
+## Integración con Salesforce
+
+El documento [salesforce.md](./salesforce.md) contiene la propuesta técnica para integrar esta solución con Salesforce, incluyendo:
+
+- **Objetos de Salesforce:** Account, Contact, Case
+- **Sincronización bidireccional** entre la API y Salesforce
+- **Ejemplo de Apex Trigger** para sincronizar cambios de estado en Cases
+- **Ejemplo de componente LWC** para visualizar tickets en Salesforce
+- **Exposición mediante Experience Cloud** para portal de clientes
