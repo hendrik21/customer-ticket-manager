@@ -1,24 +1,16 @@
 import pytest
 from datetime import datetime, timezone
-from unittest.mock import MagicMock, patch
-from app.schemas.audit import AuditLogResponse
+from app.schemas.audit import AuditLogCreate
 
 
 class TestAuditAPI:
-    @patch("app.controllers.audit_controller.AuditService")
-    def test_list_audit_logs_returns_200(self, mock_service_class, client):
-        mock_service = MagicMock()
-        mock_service.get_all_logs.return_value = [
-            AuditLogResponse(
-                id="507f1f77bcf86cd799439011",
-                user="admin",
-                action="ticket_created",
-                ticket_id=1,
-                details=None,
-                timestamp=datetime.now(timezone.utc),
-            ),
-        ]
-        mock_service_class.return_value = mock_service
+    def test_list_audit_logs_returns_200(self, client, audit_service):
+        audit_service.log_action(
+            user="admin",
+            action="ticket_created",
+            ticket_id=1,
+            details="New ticket created",
+        )
 
         response = client.get("/api/v1/audit/")
 
@@ -26,29 +18,28 @@ class TestAuditAPI:
         data = response.json()
         assert isinstance(data, list)
         assert len(data) == 1
+        assert data[0]["user"] == "admin"
+        assert data[0]["action"] == "ticket_created"
 
-    @patch("app.controllers.audit_controller.AuditService")
-    def test_list_audit_logs_by_ticket_returns_200(self, mock_service_class, client):
-        mock_service = MagicMock()
-        mock_service.get_logs_by_ticket.return_value = [
-            AuditLogResponse(
-                id="507f1f77bcf86cd799439011",
-                user="admin",
-                action="ticket_created",
-                ticket_id=1,
-                details=None,
-                timestamp=datetime.now(timezone.utc),
-            ),
-            AuditLogResponse(
-                id="507f1f77bcf86cd799439012",
-                user="user1",
-                action="ticket_status_changed",
-                ticket_id=1,
-                details="Status changed to en_progreso",
-                timestamp=datetime.now(timezone.utc),
-            ),
-        ]
-        mock_service_class.return_value = mock_service
+    def test_list_audit_logs_by_ticket_returns_200(self, client, audit_service):
+        audit_service.log_action(
+            user="admin",
+            action="ticket_created",
+            ticket_id=1,
+            details="New ticket created",
+        )
+        audit_service.log_action(
+            user="user1",
+            action="ticket_status_changed",
+            ticket_id=1,
+            details="Status changed to en_progreso",
+        )
+        audit_service.log_action(
+            user="admin",
+            action="ticket_created",
+            ticket_id=2,
+            details="Another ticket",
+        )
 
         response = client.get("/api/v1/audit/ticket/1")
 
@@ -58,48 +49,66 @@ class TestAuditAPI:
         assert len(data) == 2
         assert all(log["ticket_id"] == 1 for log in data)
 
-    @patch("app.controllers.audit_controller.AuditService")
-    def test_list_audit_logs_by_user_returns_200(self, mock_service_class, client):
-        mock_service = MagicMock()
-        mock_service.get_logs_by_user.return_value = [
-            AuditLogResponse(
-                id="507f1f77bcf86cd799439011",
-                user="admin",
-                action="ticket_created",
-                ticket_id=1,
-                details=None,
-                timestamp=datetime.now(timezone.utc),
-            ),
-        ]
-        mock_service_class.return_value = mock_service
+    def test_list_audit_logs_by_user_returns_200(self, client, audit_service):
+        audit_service.log_action(
+            user="admin",
+            action="ticket_created",
+            ticket_id=1,
+            details="New ticket created",
+        )
+        audit_service.log_action(
+            user="admin",
+            action="ticket_status_changed",
+            ticket_id=1,
+            details="Status changed to en_progreso",
+        )
+        audit_service.log_action(
+            user="user1",
+            action="ticket_created",
+            ticket_id=2,
+            details="Another ticket",
+        )
 
         response = client.get("/api/v1/audit/user/admin")
 
         assert response.status_code == 200
         data = response.json()
         assert isinstance(data, list)
-        assert len(data) == 1
+        assert len(data) == 2
         assert all(log["user"] == "admin" for log in data)
 
-    @patch("app.controllers.audit_controller.AuditService")
-    def test_list_audit_logs_by_action_returns_200(self, mock_service_class, client):
-        mock_service = MagicMock()
-        mock_service.get_logs_by_action.return_value = [
-            AuditLogResponse(
-                id="507f1f77bcf86cd799439011",
-                user="admin",
-                action="ticket_status_changed",
-                ticket_id=1,
-                details="Status changed to en_progreso",
-                timestamp=datetime.now(timezone.utc),
-            ),
-        ]
-        mock_service_class.return_value = mock_service
+    def test_list_audit_logs_by_action_returns_200(self, client, audit_service):
+        audit_service.log_action(
+            user="admin",
+            action="ticket_status_changed",
+            ticket_id=1,
+            details="Status changed to en_progreso",
+        )
+        audit_service.log_action(
+            user="user1",
+            action="ticket_status_changed",
+            ticket_id=2,
+            details="Status changed to finalizado",
+        )
+        audit_service.log_action(
+            user="admin",
+            action="ticket_created",
+            ticket_id=3,
+            details="New ticket",
+        )
 
         response = client.get("/api/v1/audit/action/ticket_status_changed")
 
         assert response.status_code == 200
         data = response.json()
         assert isinstance(data, list)
-        assert len(data) == 1
+        assert len(data) == 2
         assert all(log["action"] == "ticket_status_changed" for log in data)
+
+    def test_list_audit_logs_empty_returns_200(self, client):
+        response = client.get("/api/v1/audit/")
+
+        assert response.status_code == 200
+        data = response.json()
+        assert isinstance(data, list)
+        assert len(data) == 0
