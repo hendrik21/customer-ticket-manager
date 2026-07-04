@@ -2,6 +2,11 @@
 
 Aplicación web para la gestión de clientes y tickets de soporte.
 
+## Repositorios
+
+- **Backend + Infraestructura:** [prueba-imagine-apps](https://github.com/hendrikLopezBeyondOne/prueba-imagine-apps)
+- **Frontend:** [prueba-imagine-apps-frontend](https://github.com/hendrikLopezBeyondOne/prueba-imagine-apps-frontend)
+
 ## Arquitectura
 
 El proyecto sigue los principios SOLID y una arquitectura en capas:
