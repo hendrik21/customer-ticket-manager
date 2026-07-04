@@ -194,6 +194,26 @@ pytest tests/integration/
 - Detalles
 - Fecha y hora del evento
 
+## CI/CD
+
+El proyecto incluye pipelines de integración continua con GitHub Actions:
+
+### Backend CI
+- **Trigger:** Push o PR a `master`/`main` que afecte `backend/`
+- **Pasos:**
+  1. Instalación de dependencias Python
+  2. Ejecución de Ruff (linter)
+  3. Verificación de formato con Black
+  4. Ejecución de pruebas con pytest
+
+### Frontend CI
+- **Trigger:** Push o PR a `master`/`main` que afecte `frontend/`
+- **Pasos:**
+  1. Instalación de dependencias Node.js
+  2. Ejecución de ESLint
+  3. Verificación de tipos con TypeScript
+  4. Build de la aplicación
+
 ## Integración con Salesforce
 
 El documento [salesforce.md](./salesforce.md) contiene la propuesta técnica para integrar esta solución con Salesforce, incluyendo:
