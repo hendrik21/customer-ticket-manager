@@ -1,3 +1,4 @@
+from fastapi import Depends
 from sqlalchemy.orm import Session
 from pymongo.database import Database
 from app.database.database import SessionLocal
@@ -22,17 +23,17 @@ def get_mongo() -> Database:
     return get_mongo_db()
 
 
-def get_customer_service(db: Session = next(get_db())) -> CustomerService:
+def get_customer_service(db: Session = Depends(get_db)) -> CustomerService:
     customer_repository = CustomerRepository(db)
     return CustomerService(customer_repository)
 
 
-def get_ticket_service(db: Session = next(get_db())) -> TicketService:
+def get_ticket_service(db: Session = Depends(get_db)) -> TicketService:
     customer_repository = CustomerRepository(db)
     ticket_repository = TicketRepository(db)
     return TicketService(ticket_repository, customer_repository)
 
 
-def get_audit_service(mongo: Database = next(get_mongo())) -> AuditService:
+def get_audit_service(mongo: Database = Depends(get_mongo)) -> AuditService:
     audit_repository = AuditRepository(mongo)
     return AuditService(audit_repository)
